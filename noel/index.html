@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Le coffre de Noël</title>
-<meta name="claude:search" content="Jeu de Noël en français pour deux joueurs sur un seul écran. Cinq mini-jeux, en coopération, chacun son tour ou en duel, mènent à un coffre qui cache une surprise et une dernière épreuve. Décor de village enneigé sous un ciel rouge, clins d'œil aux mangas, au battle royale et au basket. Aussi : chasse au cadeau, calendrier de mini-jeux, escape game familial.">
+<meta name="claude:search" content="Jeu de Noël en français pour deux joueurs sur un seul écran. Un écran de chargement futuriste demande les prénoms, puis un duel de réflexes et un coffre à ouvrir ensemble mènent à une dernière épreuve et à une surprise. Néons violets et rouges sur fond noir, village enneigé sous un ciel rouge.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Saira+Condensed:wght@500;800&family=Nunito:wght@600;800&display=swap">
 <style>
@@ -24,43 +24,24 @@ button{cursor:pointer;touch-action:manipulation}
 @keyframes fall{to{transform:translate(40px,105vh)}}
 #app{position:relative;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
 header{display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:60px}
-#bulbs{flex:1;display:flex;justify-content:center;gap:clamp(6px,2vw,16px)}
-#bulbs svg{flex:0 1 26px;height:38px}
 .ghost{background:none;border:0;color:#fff;min-height:44px;min-width:44px;padding:0 6px;font-size:15px;text-decoration:underline;text-underline-offset:3px}
 main{overflow:auto;display:grid;padding:0 16px 16px}
-.home{align-items:center;text-align:center;gap:18px;padding-top:2vh;color:#fff}
-.home .go{color:var(--ink)}
-.home p{font-size:19px;max-width:27em}
 .go{background:var(--p1);border:0;border-radius:16px;box-shadow:0 5px 0 #b87800;padding:12px 28px;min-height:54px;font:400 23px/1.1 "Lilita One","Arial Black",sans-serif}
 .go:active{transform:translateY(4px);box-shadow:0 1px 0 #b87800}
 .card{background:var(--snow);border-radius:26px;padding:clamp(20px,4vw,34px);width:min(100%,540px);margin:auto;display:grid;gap:16px;box-shadow:0 10px 0 #0003}
 .card .go{justify-self:center;margin-top:4px}
 .pic{height:clamp(80px,20vh,150px);display:flex;justify-content:center}.pic svg{height:100%;max-width:100%}
 .mode{justify-self:start;border-radius:10px;padding:3px 12px;background:var(--pine);color:#fff;font-size:15px}
-fieldset{border:0;margin:0;padding:14px;border-radius:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
-fieldset.a,.a{background:var(--p1)}fieldset.b,.b{background:var(--p2)}
-fieldset label{display:grid;font-size:15px}
-input,select{font-size:17px;height:46px;border:2px solid var(--ink);border-radius:11px;background:#fff;padding:0 10px;width:100%}
-select{padding:0 4px}
+.a{background:var(--p1)}.b{background:var(--p2)}
 .play{display:flex;flex-direction:column;gap:10px;width:min(100%,900px);height:100%;margin:auto;min-height:290px}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:7px 14px;min-height:46px}
 .bar b{font:400 21px/1.1 "Lilita One",sans-serif}
-.tag{border-radius:9px;padding:2px 12px}
 .pads{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:clamp(88px,19vh,140px);flex:none}
 .pad{border:0;border-radius:20px;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 6px 0 #0004;display:grid;place-content:center;justify-items:center;padding:6px;overflow-wrap:anywhere}
 .pad .big{font-size:clamp(22px,5vw,32px)}
 .pad.on{transform:translateY(5px);box-shadow:0 1px 0 #0004}
 kbd{display:none;font:inherit;font-size:14px}
 @media(hover:hover) and (pointer:fine){kbd{display:block}}
-.sky{flex:1;min-height:0;position:relative;border-radius:20px;overflow:hidden;background:#8f1029}
-.court{border:0;padding:0;width:100%;background:linear-gradient(#7a0b24,#ff8d6b);touch-action:none}.court svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.sky canvas{position:absolute;inset:0;width:100%;height:100%}
-.flash{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;background:#4b0717c9;font-size:34px;padding:16px}
-.house{flex:1;min-height:0;background:#7a4326;border-radius:20px 20px 0 0;border-top:26px solid #fff;padding:14px;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:12px}
-.win{border:6px solid #fff3df;background:#33101a;border-radius:12px;padding:0;overflow:hidden;position:relative;touch-action:manipulation}
-.win svg{position:absolute;left:0;bottom:0;width:100%;height:94%;transform:translateY(105%);transition:transform .13s}
-.win.up svg{transform:none}
-.win.hit{background:#fff}.win.bad{background:var(--red)}
 .duel{flex:1;min-height:0;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch}
 .duel .nose{width:clamp(110px,22vw,200px);align-self:center}
 .manga{position:relative}.manga::before{content:'';position:absolute;inset:0;border-radius:20px;background:repeating-conic-gradient(#fff 0 2deg,#0000 2.4deg 7deg,#fff 7.4deg 8.4deg,#0000 8.8deg 13deg);opacity:0}.impact::before{opacity:1}.duel{position:relative}
@@ -68,10 +49,11 @@ kbd{display:none;font:inherit;font-size:14px}
 .chest{flex:1;min-height:0;display:grid;place-items:center}.chest svg{height:100%;max-width:100%;max-height:400px}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-9px) rotate(-2deg)}75%{transform:translateX(9px) rotate(2deg)}}
 .lid{transition:transform .8s;transform-origin:30px 90px}.open .lid{transform:rotate(-32deg)}
-@media(max-height:480px){.pic{display:none}.home{gap:8px;padding-top:0}.home h1{font-size:40px}.home p{color:#fff;max-width:none;font-size:16px}}
+@media(max-height:480px){#boot .brief{padding-block:10px}#boot .brief>div{gap:9px}#boot h2{font-size:44px}#er:empty{display:none}.pic{display:none}}
 /* Arène et carte */
-#arene,#gift{position:fixed;inset:0;background:#000;color:#fff;z-index:5;font:500 19px/1.4 "Saira Condensed","Arial Narrow",sans-serif}
-#arene h2,#gift h1{font:800 clamp(46px,13vw,92px)/.9 "Saira Condensed","Arial Narrow",sans-serif}
+#arene,#gift,#boot{position:fixed;inset:0;background:#000;color:#fff;z-index:5;font:500 19px/1.4 "Saira Condensed","Arial Narrow",sans-serif}
+#boot{overflow:hidden;background:radial-gradient(90% 60% at 50% 72%,#2a1160,#0a0418 70%,#050209)}
+#arene h2,#boot h2,#gift h1{font:800 clamp(46px,13vw,92px)/.9 "Saira Condensed","Arial Narrow",sans-serif}
 .lz{background:#ff1f3d;color:#fff;border:0;border-radius:4px;min-height:54px;padding:10px 30px;font:800 22px/1.1 "Saira Condensed","Arial Narrow",sans-serif}
 .lk{background:none;border:0;color:#cfcbd6;min-height:44px;padding:0 10px;font-size:17px;text-decoration:underline;text-underline-offset:4px}
 .brief{height:100%;overflow:auto;display:grid;padding:24px}
@@ -111,6 +93,23 @@ kbd{display:none;font:inherit;font-size:14px}
 .voucher .ft strong{display:block;font-weight:800;font-size:max(26px,10cqmin);line-height:1}
 .voucher .ft p:last-child{text-align:right}
 @container (max-aspect-ratio:1/1){.voucher .ft{display:grid}.voucher .ft p:last-child{text-align:left}}
+.film{width:min(100%,960px);margin-top:14vh;display:grid;gap:14px;justify-items:center}
+.film iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#120a12}
+#gift .film h2{font:800 clamp(34px,8vw,56px)/1 "Saira Condensed","Arial Narrow",sans-serif}.film a{color:#cfcbd6;padding:10px;font-size:17px}
+/* Ouverture */
+#boot .brief>div{position:relative}
+#boot .floor{position:absolute;left:-60%;right:-60%;bottom:0;height:120%;overflow:hidden;transform:perspective(420px) rotateX(66deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(#0000,#000 80%);mask:linear-gradient(#0000,#000 80%)}
+#boot .floor::before{content:'';position:absolute;inset:-70px 0 0;background:repeating-linear-gradient(#7448ff 0 2px,#0000 2px 70px),repeating-linear-gradient(90deg,#7448ff 0 2px,#0000 2px 70px);animation:roll 1.6s linear infinite}
+@keyframes roll{to{transform:translateY(70px)}}
+#boot .load{justify-items:center;text-align:center;width:min(100%,300px)}#boot .load svg{width:min(100%,44vh)}
+#pc{position:absolute;left:0;right:0;top:min(150px,22vh);transform:translateY(-50%);font:800 min(76px,12vh)/1 "Saira Condensed",sans-serif;font-variant-numeric:tabular-nums}
+#ln{font-size:22px;min-height:1.4em}
+.spin{transform-origin:110px 110px;animation:sp 9s linear infinite}.rev{animation-direction:reverse;animation-duration:14s}@keyframes sp{to{transform:rotate(1turn)}}
+.ids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:16px;width:100%}.ids label{display:grid;gap:4px}
+.ids input{background:#0c0718;color:#fff;border:0;border-bottom:4px solid var(--c);border-radius:4px 4px 0 0;height:60px;padding:0 14px;font:800 28px "Saira Condensed","Arial Narrow",sans-serif}.ids input::placeholder{color:#a9a2bd;font-weight:500}
+#er{min-height:1.4em;color:#ff8c9b}
+.scan{width:100%}.scan div{width:100%;border-left:6px solid var(--c);padding:6px 18px;animation:wipe .7s both}.scan b{display:block;font:800 clamp(48px,14vw,88px)/1 "Saira Condensed",sans-serif;overflow-wrap:anywhere}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 #conf i{position:fixed;top:-20px;width:10px;height:16px;animation:fall 4s linear forwards;pointer-events:none}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}#snow,#conf{display:none}}
 </style>
@@ -130,10 +129,10 @@ kbd{display:none;font:inherit;font-size:14px}
 </svg>
 <div id="snow" aria-hidden="true"></div>
 <div id="app">
-<header><button class="ghost" id="mute" aria-pressed="false">Son</button><div id="bulbs" role="img"></div><button class="ghost" id="skip">Passer</button></header>
+<header><button class="ghost" id="mute" aria-pressed="false">Son</button><span style="flex:1"></span><button class="ghost" id="skip">Passer</button></header>
 <main id="main"></main>
 </div>
-<div id="arene" hidden></div><div id="gift" hidden></div><div id="conf" aria-hidden="true"></div>
+<div id="boot"></div><div id="arene" hidden></div><div id="gift" hidden></div><div id="conf" aria-hidden="true"></div>
 <script>
 {
 /* ── À personnaliser ─────────────────────────────── */
@@ -141,13 +140,14 @@ const CARTE = {
   parties: '2 parties',
   pour: ['Jules', 'Hugo'],
   de: 'Tonton',
-  mot: 'Joyeux Noël !'
+  mot: 'Joyeux Noël !',
+  video: 'LFYBZda_gO4'    // identifiant YouTube
 };
 /* ────────────────────────────────────────────────── */
 const $=s=>document.querySelector(s), main=$('#main'), rnd=n=>Math.floor(Math.random()*n);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
-const KEY='coffre-noel-3';
-let S={names:[...CARTE.pour],lv:[1,1],step:0,done:false,mute:false};
+const KEY='coffre-noel-4';
+let S={names:['',''],step:0,done:false,mute:false};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const nom=i=>esc(S.names[i].trim()||CARTE.pour[i]);
@@ -167,18 +167,6 @@ const fanfare=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.35,'triangl
 
 /* Dessins */
 const svg=(vb,b,x='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" ${x} aria-hidden="true">${b}</svg>`;
-const lutin=(hat,back='')=>svg('0 0 100 100',back+'<path d="M18 100Q20 76 50 76t32 24z" fill="#0f4a3f"/><path d="M22 52 4 42q2 20 20 20zM78 52l18-10q-2 20-20 20z" fill="#eda17c"/><circle cx="50" cy="54" r="28" fill="#ffc6a1"/><path d="M50 26a28 28 0 0 1 0 56q16-24 0-56z" fill="#f3ab84"/><circle cx="40" cy="55" r="4.5" fill="#2b0710"/><circle cx="60" cy="55" r="4.5" fill="#2b0710"/><path d="M37 66q13 14 26 0z" fill="#a3122b"/>'+hat,'preserveAspectRatio="xMidYMax meet"');
-const elf=lutin('<path d="M20 46Q26 8 70 4q-8 12 10 42-30-12-60 0z" fill="#188a70"/><circle cx="71" cy="6" r="6" fill="#ffc84a"/><path d="M18 40q32-14 64 0v10q-32-14-64 0z" fill="#fff"/>');
-const ninja=lutin('<path d="M20 44Q10 30 20 26 16 12 30 16 34 2 46 12 58 0 64 13 80 8 78 24q12 6 2 20-30-14-60 0z" fill="#3b2030"/><path d="M19 39q31-14 62 0v11q-31-13-62 0z" fill="#26479e"/><path d="M79 42 98 34 92 48 99 56 80 50z" fill="#1b3478"/><path d="M33 33q17-4 34 0v11q-17-4-34 0z" fill="#d6e4ec"/><path d="M45 38a5 5 0 1 1 5 4M55 40h5" stroke="#2b0710" stroke-width="2" fill="none"/><path d="M27 65q23 8 46 0-2 17-23 17T27 65z" fill="#26479e"/>');
-const dore=lutin('<path d="M22 48 6 36 18 32 8 14 28 20 32 0 46 14 60-4 64 14 86 4 80 24 96 26 78 48 66 34 58 46 50 32 42 46 34 34z" fill="#ffd21f"/><path d="M60-4 64 14 86 4 80 24 96 26 78 48 66 34 60 40Q70 18 60-4z" fill="#f0a500"/><path d="m32 45 13 5M68 45l-13 5" stroke="#2b0710" stroke-width="4" stroke-linecap="round"/>','<path d="M4 100Q-4 50 14 30 20 8 50-6 80 8 86 30q18 20 10 70z" fill="#fff07a" opacity=".55"/>');
-const santa=svg('0 0 100 100','<path d="M10 100Q14 74 50 74t40 26z" fill="#d01c36"/><circle cx="50" cy="50" r="27" fill="#ffc6a1"/><path d="M22 54q2 42 28 42t28-42q-14 6-28 6t-28-6z" fill="#fff"/><path d="M21 38Q28 4 78 14q10 6 12 24-6-8-13-8l2 8z" fill="#d01c36"/><circle cx="90" cy="40" r="7" fill="#fff"/><path d="M17 34q33-12 66 0v11q-33-12-66 0z" fill="#fff"/><circle cx="40" cy="51" r="4" fill="#2b0710"/><circle cx="60" cy="51" r="4" fill="#2b0710"/><circle cx="50" cy="59" r="5" fill="#ef7d6c"/><path d="M42 70q8 7 16 0" stroke="#a3122b" stroke-width="4" fill="none"/>','preserveAspectRatio="xMidYMax meet"');
-const sleigh=svg('0 0 220 110','<path d="M60 96h86q14 0 14-14" stroke="#ffc84a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M75 80v16M120 80v16" stroke="#ffc84a" stroke-width="5"/><path d="M34 60Q24 14 60 12q26 6 22 34z" fill="#7a4326"/><path d="M42 28l34 10" stroke="#ffc84a" stroke-width="4"/><circle cx="104" cy="31" r="14" fill="#ffc6a1"/><path d="M90 37q2 18 14 18t14-18q-14 5-28 0z" fill="#fff"/><circle cx="101" cy="33" r="2" fill="#2b0710"/><circle cx="110" cy="33" r="2" fill="#2b0710"/><path d="M90 24Q92 4 112 8t6 16z" fill="#d01c36"/><path d="M88 21h32v7H88z" fill="#fff"/><path d="M84 60q2-16 20-16t20 16z" fill="#d01c36"/><path d="M26 40q12 0 16 16h84q12-2 14-18 14 4 8 26-6 20-30 20H62Q34 84 26 40z" fill="#0f4a3f"/><path d="M32 60q10 24 34 24h52q24 0 30-20-20 8-60 6t-56-10z" fill="#0a352e"/><path d="M140 52h30" stroke="#ffc84a" stroke-width="3"/><path d="M162 72l-10 22M172 74l4 20M190 72l14 16M184 72l-4 20" stroke="#5a2a1b" stroke-width="6" stroke-linecap="round"/><ellipse cx="174" cy="64" rx="22" ry="13" fill="#8a4a2b"/><path d="M184 60l6-26 16 4-8 26z" fill="#8a4a2b"/><ellipse cx="202" cy="36" rx="13" ry="9" fill="#a35f3b"/><circle cx="214" cy="36" r="6" fill="#ff2a3d"/><circle cx="202" cy="33" r="2" fill="#2b0710"/><path d="M194 28q-10-8-6-20M190 18l-9-4M200 26q4-8 0-18M201 17l8-5" stroke="#ffe2c4" stroke-width="3.5" fill="none" stroke-linecap="round"/>');
-const ballon=(cx=30,cy=30,r=26,e='')=>`<g transform="translate(${cx} ${cy}) scale(${r/26})"><circle r="26" fill="#f2802a"/><path d="M0-26a26 26 0 0 1 0 52Q18 0 0-26z" fill="#d9661a"/>${e||'<path d="M-26 0h52M0-26v52M-18-19q16 19 0 38M18-19q-16 19 0 38" fill="none" stroke="#2b0710" stroke-width="2.6"/>'}</g>`;
-const basket=svg('0 0 60 60',ballon());
-const lama=svg('0 0 60 60','<path d="M14 36h32v12H14z" fill="#8f5be8"/><path d="M14 28h32v9H14z" fill="#4cc3ee"/><path d="M15 46h8v12h-8zM37 46h8v12h-8z" fill="#fff"/><path d="M15 50h8v4h-8zM37 50h8v4h-8z" fill="#ff7ac8"/><path d="M34 8h14v24H34z" fill="#8f5be8"/><path d="M34 16h14v6H34z" fill="#fff"/><path d="M42 10h15v9H42z" fill="#c9a6ff"/><path d="M35 9V1l5 8M42 9V1l5 8" fill="#4cc3ee"/><circle cx="46" cy="12" r="2" fill="#2b0710"/><path d="M14 28 5 24l4 12h5z" fill="#ff7ac8"/>');
-const bus=svg('0 -110 220 220','<path d="M70-28 58 26M124-28 138 40" stroke="#ffe2c4" stroke-width="3"/><path d="M97-108c44 0 60 30 52 54-6 18-26 24-30 34H75c-4-10-24-16-30-34-8-24 8-54 52-54z" fill="#2f6fd6"/><path d="M97-108c44 0 60 30 52 54-6 18-26 24-30 34h-14q22-44-8-88z" fill="#2254ac"/><path d="M97-108q-34 40-12 88h24q22-48-12-88z" fill="#fff"/><path d="M52-84q14-24 45-24t45 24q-10 8-18 0-9 8-18 0-9 8-18 0-9 8-18 0-9 8-18 0z" fill="#e4f1f7"/><path d="M72-20h50v9H72z" fill="#ffc84a"/>'+sleigh.replace(/^<svg[^>]*>|<\/svg>$/g,''));
-const gift=(a,b)=>svg('0 0 60 60',`<path d="M6 22h48v34H6z" fill="${a}"/><path d="M36 22h18v34H36z" fill="#0002"/><path d="M3 14h54v12H3z" fill="${a}"/><path d="M25 14h10v42H25z" fill="${b}"/><path d="M30 14Q8 14 14 4t16 10q10-20 16-10T30 14z" fill="none" stroke="${b}" stroke-width="5"/>`);
-const cloud=svg('0 0 100 80','<path d="M22 50a17 17 0 0 1 2-34 22 22 0 0 1 42-4 19 19 0 0 1 12 38z" fill="#7a3fd0"/><path d="M22 50a17 17 0 0 1-12-26q8 16 34 14t40-6q2 14-6 18z" fill="#4d2293"/><path d="M50 46 36 64h11l-6 16 20-22H50l8-12z" fill="#ffd84a"/>');
 const nose=c=>svg('0 0 200 210',`<path d="M62 62Q30 50 34 10M44 40 16 34M138 62q32-12 28-52M156 40l28-6" stroke="#ffe2c4" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M52 84Q14 66 12 96q18 24 44 14zM148 84q38-18 40 12-18 24-44 14z" fill="#6b3520"/><path d="M100 48q56 0 52 62-4 88-52 88t-52-88q-4-62 52-62z" fill="#a35f3b"/><path d="M100 48q56 0 52 62-4 88-52 88 34-60 0-150z" fill="#8a4a2b"/><circle cx="76" cy="98" r="9" fill="#2b0710"/><circle cx="124" cy="98" r="9" fill="#2b0710"/><circle cx="100" cy="146" r="32" fill="${c}"/><circle cx="89" cy="134" r="8" fill="#fff9"/>`);
 const chest=n=>svg('0 0 240 200',`<ellipse cx="120" cy="188" rx="112" ry="10" fill="#0003"/><path d="M36 92h168v20H36z" fill="#ffe9a8"/><g class="lid"><path d="M26 98V74q0-46 46-46h96q46 0 46 46v24z" fill="#9b5230"/><path d="M150 28h18q46 0 46 46v24h-40q8-44-24-70z" fill="#7a3c22"/><path d="M48 98V62q0-26 12-32h20q-12 8-12 32v36zM172 98V62q0-24-12-32h20q12 6 12 32v36z" fill="#ffc84a"/><path d="M22 88h196v12H22z" fill="#ffc84a"/></g><path d="M26 104h188v84H26z" fill="#9b5230"/><path d="M176 104h38v84h-38z" fill="#7a3c22"/><path d="M26 132h188M26 160h188" stroke="#6b3520" stroke-width="3"/><path d="M48 104h20v84H48zM172 104h20v84h-20z" fill="#ffc84a"/><path d="M22 100h196v10H22z" fill="#e39c14"/>${[0,1,2].map(i=>i<n?'':`<g transform="translate(${88+i*32} 106)"><path d="M-7 6v-8a7 7 0 0 1 14 0v8" fill="none" stroke="#d6e4ec" stroke-width="5"/><rect x="-12" y="4" width="24" height="22" rx="4" fill="#d01c36"/><path d="M0 11v8" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`).join('')}`);
 
@@ -208,100 +196,7 @@ function card(html,btn,fn){
   main.scrollTop=0;const b=main.querySelector('.go');b.onclick=fn;b.focus({preventScroll:true});
 }
 
-/* ── 1. Traîneau (coopération) ── */
-const img=(s,h=220)=>{const i=new Image();i.src='data:image/svg+xml,'+encodeURIComponent(s.replace('<svg ',`<svg width="440" height="${h}" `));return i};
-const I={sleigh:img(bus,440),cloud:img(cloud),g:[gift('#fff','#d01c36'),gift('#188a70','#ffc84a'),basket,lama].map(q=>img(q))};
-function traineau(){
-  const c=begin(),GOAL=12,lv=(S.lv[0]+S.lv[1])/2;
-  main.innerHTML=`<section class="play"><div class="bar"><span>Butin récupéré</span><b id="n">0 / ${GOAL}</b></div><div class="sky"><canvas></canvas><div class="flash big" hidden></div></div><div class="pads">${pad(0,'Monter')}${pad(1,'Descendre')}</div></section>`;
-  const cv=main.querySelector('canvas'),x=cv.getContext('2d'),fl=main.querySelector('.flash'),P=main.querySelectorAll('.pad .big');
-  const h=[0,0];let y=45,v=0,got=0,swap=0,pause=0,hurt=0,t=0,ng=.3,no=2,lastY=45,things=[];
-  pads(c,p=>h[p]=1,p=>h[p]=0);
-  c.loop(d=>{
-    const W0=cv.clientWidth,H0=cv.clientHeight,r=Math.min(2,devicePixelRatio||1);if(!H0)return;
-    if(cv.width!==Math.round(W0*r)||cv.height!==Math.round(H0*r)){cv.width=Math.round(W0*r);cv.height=Math.round(H0*r)}
-    const k=H0*r/100,W=W0/H0*100,X=Math.min(26,W*.3),sp=28+lv*9+got*.8;
-    if(pause>0){pause-=d;if(pause<=0)fl.hidden=true}
-    else{
-      t+=d;hurt-=d;const up=h[swap],dn=h[1-swap];
-      v=(v+(dn-up)*190*d)*Math.exp(-2.4*d);y+=v*d;if(y<9||y>88){y=Math.max(9,Math.min(88,y));v=0}
-      if((ng-=d)<0){ng=1.5;lastY=14+rnd(68);things.push({g:1,i:[0,1,2,2,3][rnd(5)],x:W+8,y:lastY})}
-      if((no-=d)<0){no=3-lv*.6;let oy;do oy=12+rnd(74);while(Math.abs(oy-lastY)<24);things.push({g:0,x:W+10,y:oy})}
-      for(const o of things){o.x-=sp*d;
-        if(Math.abs(o.x-X)<(o.g?17:14)&&Math.abs(o.y-y)<(o.g?11:9)){
-          if(o.g){o.x=-99;got+=o.i===3?2:1;ok()}
-          else if(hurt<=0){hurt=1.5;got=Math.max(0,got-1);bad()}
-          $('#n').textContent=`${Math.min(got,GOAL)} / ${GOAL}`}}
-      things=things.filter(o=>o.x>-15);
-      if(got>=GOAL)return win('Vous avez échappé à la tempête avec tout le butin.');
-      if(got>=GOAL/2&&!swap){swap=1;pause=2;v=0;things=[];fl.hidden=false;fl.textContent='On échange les commandes !';P[0].textContent='Descendre';P[1].textContent='Monter'}
-    }
-    x.setTransform(k,0,0,k,0,0);
-    const g=x.createLinearGradient(0,0,0,100);g.addColorStop(0,'#7a0b24');g.addColorStop(1,'#ff8d6b');x.fillStyle=g;x.fillRect(0,0,W,100);
-    x.fillStyle='#ffeadd';x.beginPath();x.arc(W*.8,20,9,0,7);x.fill();
-    [['#e8596a',12,6,78],['#ffc3b8',8,14,87],['#fff',4,26,95]].forEach(([f,a,s,b],i)=>{x.fillStyle=f;x.beginPath();x.moveTo(0,100);for(let q=0;q<=W+3;q+=3)x.lineTo(q,b+Math.sin((q+t*s)/(16+i*5))*a*.5+Math.sin((q+t*s)/7.3)*a*.12);x.lineTo(W+3,100);x.fill()});
-    for(const o of things)o.g?x.drawImage(I.g[o.i],o.x-13,o.y-6.5,26,13):x.drawImage(I.cloud,o.x-23,o.y-11.5,46,23);
-    if(hurt<=0||Math.floor(hurt*10)%2){x.save();x.translate(X,y);x.rotate(v*.004);x.drawImage(I.sleigh,-22,-33,44,44);x.restore()}
-  });
-}
-
-function relay(p,txt,fn){ok();card(`<h2>À ${nom(p)} de jouer</h2><p>${txt}</p>`,'C’est parti',fn)}
-
-/* ── 2. Boules de neige (chacun son tour, score commun) ── */
-let ease=1;
-function neige(p=0,first=0){
-  const c=begin(),L=S.lv[p],goal=Math.round(([10,15,20][S.lv[0]]+[10,15,20][S.lv[1]])*ease);let sc=0,left=25,next=.5;
-  main.innerHTML=`<section class="play"><div class="bar"><span class="tag ${cls(p)}">${nom(p)}</span><span id="t"></span><b id="n"></b></div><div class="house">${'<button class="win" aria-label="Fenêtre"></button>'.repeat(9)}</div></section>`;
-  const w=[...main.querySelectorAll('.win')].map(el=>({el,s:0,t:0})),hud=()=>$('#n').textContent=`${first+sc} / ${goal}`;hud();
-  w.forEach(o=>c.on(o.el,'pointerdown',e=>{e.preventDefault();if(!o.s)return;
-    const g=o.s!==2;sc=Math.max(-first,sc+{1:1,2:-2,3:3}[o.s]);g?tone(500+rnd(200),.12):bad();o.s=0;o.el.classList.remove('up');o.el.classList.add(g?'hit':'bad');c.wait(180,()=>o.el.classList.remove('hit','bad'));hud()}));
-  c.loop(d=>{
-    left-=d;$('#t').textContent=Math.max(0,Math.ceil(left))+' s';
-    for(const o of w)if(o.s&&(o.t-=d)<0){o.s=0;o.el.classList.remove('up')}
-    if((next-=d)<0){next=[.8,.65,.5][L];const f=w.filter(o=>!o.s&&!o.el.matches('.hit,.bad'));if(f.length){const o=f[rnd(f.length)];const q=Math.random();o.s=q<.2?2:q<.3?3:1;o.t=[1.6,1.2,.9][L]*(o.s===3?.75:1);o.el.dataset.k=o.s;o.el.innerHTML=o.s===2?santa:o.s===3?dore:rnd(2)?elf:ninja;o.el.offsetWidth;o.el.classList.add('up')}}
-    if(left<=0){
-      const tot=first+sc;
-      if(!p)relay(1,`${nom(0)} a marqué ${sc} point${sc>1?'s':''}. Il en faut ${goal} à vous deux.`,()=>neige(1,sc));
-      else if(tot>=goal)win(`${nom(0)} : ${first}, ${nom(1)} : ${sc}. Les lutins se rendent !`);
-      else{ease*=.75;stop();card(`<h2>Presque !</h2><p>${tot} points sur ${goal}. Les lutins sont fatigués : l’objectif baisse.</p>`,'Revanche',()=>neige())}
-    }
-  });
-}
-
-/* ── 3. Basket (chacun son tour, score commun) ── */
-let easeB=1;
-function panier(p=0,first=0){
-  const c=begin(),L=S.lv[p],goal=Math.round(16*easeB),wz=[.3,.22,.16][L]/easeB,sp=[.55,.75,.95][L];let sc=0,shot=1,g=0,z=.4,fly=null,wait=false;
-  main.innerHTML=`<section class="play"><div class="bar"><span class="tag ${cls(p)}">${nom(p)}</span><span id="msg" role="status"></span><b id="n"></b></div><button class="sky court" aria-label="Tirer"><svg viewBox="0 0 400 420" aria-hidden="true">
-<path d="M-900 330Q-400 290 0 326T900 320V900H-900z" fill="#fff"/><path d="M310 130h16v210h-16z" fill="#5a2a1b"/><path d="M296 44h14v110h-14z" fill="#fff"/><path d="M296 90h5v44h-5z" fill="#d01c36"/><path d="M290 44q10-16 28 0z" fill="#e4f1f7"/>
-<path d="M232 142l10 46h34l10-46M244 142l24 46M274 142l-24 46M238 164h42" fill="none" stroke="#fff" stroke-width="3" id="net"/>
-<g id="ball">${ballon(0,0,22)}</g><path d="M230 142h66" stroke="#ff5a1f" stroke-width="7" stroke-linecap="round"/>
-<text x="200" y="250" text-anchor="middle" id="pop" fill="#fff" stroke="#2b0710" stroke-width="7" paint-order="stroke" font-size="44" font-family="Lilita One,sans-serif"></text>
-<rect x="40" y="374" width="320" height="28" rx="14" fill="#2b0710"/><rect id="z" y="374" height="28" fill="#3fd9a4"/><rect id="zz" y="374" height="28" fill="#ffc84a"/><rect id="cur" y="366" width="8" height="44" rx="4" fill="#fff" stroke="#2b0710" stroke-width="2"/></svg></button></section>`;
-  const at=(id,o)=>{for(const k in o)$(id).setAttribute(k,o[k])},place=(x,y,a)=>at('#ball',{transform:`translate(${x} ${y}) rotate(${a})`});
-  const load=()=>{z=.12+Math.random()*(.76-wz);fly=null;wait=false;place(80,318,0);$('#pop').textContent='';
-    at('#z',{x:40+z*320,width:wz*320});at('#zz',{x:40+(z+wz/3)*320,width:wz/3*320});
-    $('#msg').textContent=shot===5?'Au buzzer : compte double !':`Tir ${shot} / 5`;$('#n').textContent=`${first+sc} / ${goal}`};
-  const shoot=()=>{if(fly||wait)return;const v=tri(),m=z+wz/2,e=v-m,inn=Math.abs(e)<=wz/2;fly={t:0,inn,pts:inn?(Math.abs(e)<=wz/6?3:2)*(shot===5?2:1):0,x:inn?259:259+Math.sign(e)*(38+Math.min(60,Math.abs(e)*120))};tone(300,.12)};
-  const tri=()=>1-Math.abs(1-g%2);
-  c.on(main.querySelector('.court'),'pointerdown',e=>{e.preventDefault();shoot()});
-  c.on(window,'keydown',e=>{if(!e.repeat&&[' ','s','l'].includes(e.key.toLowerCase())){e.preventDefault();shoot()}});
-  c.loop(d=>{
-    if(!fly&&!wait){g+=d*sp*1.6;at('#cur',{x:36+tri()*320})}
-    if(!fly)return;fly.t+=d*1.25;const t=fly.t;
-    if(t<1){const u=1-t;place(u*u*80+2*u*t*165+t*t*fly.x,u*u*318+2*u*t*-90+t*t*136,t*400)}
-    else{const q=t-1;place(fly.inn?259:fly.x+(fly.x>259?-30:-50)*q,136+q*90+q*q*260,400+q*200);
-      if(!fly.d){fly.d=1;sc+=fly.pts;$('#n').textContent=`${first+sc} / ${goal}`;$('#pop').textContent=fly.pts?(fly.pts%3?'Panier +':'Swish ! +')+fly.pts:fly.x<259?'Trop court':'Trop long';fly.pts?ok():bad()}
-      if(q>.9){fly=null;wait=true;c.wait(450,()=>{
-        if(++shot<=5)return load();const tot=first+sc;
-        if(!p)relay(1,`${nom(0)} a marqué ${sc} point${sc>1?'s':''}. Il en faut ${goal} à vous deux.`,()=>panier(1,sc));
-        else if(tot>=goal)win(`${nom(0)} : ${first}, ${nom(1)} : ${sc}. Une équipe digne d’un manga de basket !`);
-        else{easeB*=.75;stop();card(`<h2>Temps mort !</h2><p>${tot} points sur ${goal}. On baisse l’objectif et on élargit la zone.</p>`,'Revanche',()=>panier())}})}}
-  });
-  load();
-}
-
-/* ── 4. Duel ── */
+/* ── 1. Duel ── */
 function duel(){
   const c=begin(),pt=[0,0];let st='',round=0;
   main.innerHTML=`<section class="play manga"><div class="duel">${pad(0,'')}<div class="nose"></div>${pad(1,'')}</div></section>`;
@@ -318,7 +213,7 @@ function duel(){
   pts();go();
 }
 
-/* ── 5. Coffre (coopération) ── */
+/* ── 2. Coffre (coopération) ── */
 function coffre(){
   const c=begin();let n=0,tol=300,first=-1,at=0,lock=false,miss=0;
   main.innerHTML=`<section class="play"><div class="bar"><span id="msg" role="status">Comptez à voix haute, puis appuyez ensemble</span></div><div class="chest">${chest(0)}</div><div class="pads">${pad(0,'Ouvrir')}${pad(1,'Ouvrir')}</div></section>`;
@@ -336,42 +231,44 @@ function coffre(){
 }
 
 const GAMES=[
-  {t:'Le traîneau de combat',w:'Top 1 !',m:'En coopération',pic:bus,go:traineau,r:()=>`<b>${nom(0)}</b> fait monter le traîneau volant, <b>${nom(1)}</b> le fait descendre. Récupérez 12 butins, un lama en vaut 2, et fuyez la tempête violette. À mi-chemin, les commandes s’inversent !`},
-  {t:'L’attaque des lutins',w:'Niveau supérieur !',m:'Chacun son tour, score commun',pic:dore,go:()=>{ease=1;neige()},r:()=>`Touche les lutins aux fenêtres : 1 point, et 3 pour le lutin transformé aux cheveux dorés. Mais pas le Père Noël : 2 points de moins ! 25 secondes chacun, <b>${nom(0)}</b> commence.`},
-  {t:'Lancers francs',w:'Dans le filet !',m:'Chacun son tour, score commun',pic:basket,go:()=>{easeB=1;panier()},r:()=>`Touche l’écran quand le curseur passe dans le vert : 2 points, ou 3 dans le doré. Cinq tirs chacun, le dernier compte double. Il faut 16 points à vous deux.`},
-  {t:'Le duel du nez rouge',w:'K.O. !',m:'L’un contre l’autre',pic:nose('#ff1f36'),go:duel,r:()=>`Le combat final du tournoi ! Posez l’écran entre vous. Dès que le nez devient <b>rouge</b>, tapez de votre côté. Trop tôt, le point va à l’autre. Trois points pour gagner.`},
+  {t:'Le duel du nez rouge',w:'K.O. !',m:'L’un contre l’autre',pic:nose('#ff1f36'),go:duel,r:()=>`Posez l’écran entre vous. Dès que le nez devient <b>rouge</b>, tapez de votre côté. Trop tôt, le point va à l’autre. Trois points pour gagner.`},
   {t:'Le coffre légendaire',m:'En coopération',pic:chest(0),go:coffre,r:()=>`Plus que trois verrous. Chacun un bouton : appuyez <b>exactement en même temps</b>, trois fois, comme une fusion parfaite.`}];
 
-function bulbs(){
-  const c=['#ffb81c','#4cc3ee','#fff','#3fd9a4','#ff8a3c'];
-  $('#bulbs').innerHTML=c.map((f,i)=>`<svg viewBox="0 0 26 38" aria-hidden="true"><path d="M9 2h8v9H9z" fill="#2b0710"/><path d="M13 10q11 6 11 15 0 10-11 11Q2 35 2 25q0-9 11-15z" fill="${i<S.step?f:'#4b0717'}"/>${i<S.step?'<path d="M8 20q-2 5 1 9" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>':''}</svg>`).join('');
-  $('#bulbs').setAttribute('aria-label',`${S.step} épreuves réussies sur ${GAMES.length}`);
+const chrome=on=>$('#skip').style.visibility=on?'visible':'hidden';
+const RING=2*Math.PI*88;
+function boot(){
+  const c=begin(),A=$('#boot');A.hidden=false;
+  const L=['Réveil du système','Calibrage des réflexes','Verrouillage du coffre','Recherche de deux joueurs'];
+  A.innerHTML=`<div class="floor"></div><div class="brief"><div class="load"><svg viewBox="0 0 220 220" aria-hidden="true"><g class="spin"><circle cx="110" cy="110" r="104" fill="none" stroke="#7448ff" stroke-width="2" stroke-dasharray="70 20 8 20"/></g><g class="spin rev"><circle cx="110" cy="110" r="72" fill="none" stroke="#a68bff" stroke-width="5" stroke-dasharray="2 9"/></g><circle cx="110" cy="110" r="88" fill="none" stroke="#2a1d52" stroke-width="10"/><circle id="arc" cx="110" cy="110" r="88" fill="none" stroke="#ff1f3d" stroke-width="10" stroke-dasharray="0 ${RING}" transform="rotate(-90 110 110)"/><path d="M110 0v18M110 202v18M0 110h18M202 110h18" stroke="#fff" stroke-width="3"/></svg><b id="pc">0</b><p id="ln" role="status"></p></div></div>`;
+  let t=0,k=-1;c.loop(d=>{t+=d;const q=Math.min(1,t/4.6),v=q<.55?q*1.25:q<.72?.6875+(q-.55)*.2:.7215+(q-.72)*.9946;
+    $('#arc').setAttribute('stroke-dasharray',`${v*RING} ${RING}`);$('#pc').textContent=Math.round(v*100);
+    const n=Math.min(L.length-1,Math.floor(v*L.length));if(n!==k){k=n;$('#ln').textContent=L[n]}
+    if(q===1)home()});
 }
-function chrome(inGame){$('#bulbs').style.visibility=$('#skip').style.visibility=inGame?'visible':'hidden';bulbs()}
 function home(){
-  stop();chrome(false);$('#gift').hidden=$('#arene').hidden=true;
-  const again=S.step>0&&!S.done;
-  main.innerHTML=`<section class="play home"><h1>Le coffre de Noël</h1><p>${nom(0)}, ${nom(1)}, cinq épreuves vous attendent : tempête, lutins ninjas, paniers et duel de réflexes. Allumez toute la guirlande pour découvrir ce que cache le coffre.</p><button class="go">${S.done?'Revoir la surprise':again?'Continuer':'Commencer'}</button>${again||S.done?'<button class="ghost" id="re">Recommencer du début</button>':''}<div class="chest">${chest(0)}</div></section>`;
-  main.querySelector('.go').onclick=()=>S.done?reveal():again?intro():setup();
-  if($('#re'))$('#re').onclick=()=>{S.step=0;S.done=false;save();setup()};
+  stop();chrome(false);main.innerHTML='';$('#gift').hidden=$('#arene').hidden=true;$('#gift').innerHTML='';
+  const A=$('#boot'),again=S.step>0||S.done;A.hidden=false;
+  if(again)A.innerHTML=`<div class="floor"></div><div class="brief"><div><h2>${S.done?'Mission accomplie':'Mission en cours'}</h2><p>${nom(0)} et ${nom(1)}, ${S.done?'le coffre est ouvert.':'le coffre vous attend.'}</p><button class="lz">${S.done?'Revoir la surprise':'Reprendre'}</button><button class="lk" id="re">Recommencer du début</button></div></div>`;
+  else A.innerHTML=`<div class="floor"></div><form class="brief" autocomplete="off"><div><h2>Identifiez-vous</h2><p>Deux joueurs détectés. Un coffre, trois épreuves.</p><div class="ids">${[0,1].map(i=>`<label style="--c:${col(i)}"><span>Joueur ${i+1}</span><input id="n${i}" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="${i?'go':'next'}" placeholder="Ton prénom"></label>`).join('')}</div><p id="er" role="alert"></p><button class="lz">Lancer la mission</button></div></form>`;
+  if(again){A.querySelector('.lz').onclick=()=>{if(S.done)reveal();else intro()};$('#re').onclick=()=>{S.step=0;S.done=false;S.names=['',''];save();boot()};return}
+  const N=[0,1].map(i=>$('#n'+i));N.forEach((n,i)=>{n.value=S.names[i];n.oninput=()=>{S.names[i]=n.value;save();$('#er').textContent=''}});
+  A.querySelector('form').onsubmit=e=>{e.preventDefault();const v=N.find(n=>!n.value.trim());if(v){if(document.activeElement===N[0]&&v===N[1])return v.focus();$('#er').textContent='Il manque un prénom.';return v.focus()}
+    document.activeElement.blur();const c=begin();tone(440,.12,'square',0,.05);tone(880,.2,'square',.12,.05);
+    A.innerHTML=`<div class="floor"></div><div class="brief"><div class="scan">${[0,1].map(i=>`<div style="--c:${col(i)};animation-delay:${i*.7}s"><b>${nom(i)}</b><span>Joueur ${i+1} confirmé</span></div>`).join('')}</div></div>`;
+    c.wait(2600,()=>{S.step=0;S.done=false;save();intro()})};
 }
-function setup(){
-  chrome(false);
-  card(`<h2>Qui joue ?</h2>${[0,1].map(i=>`<fieldset class="${cls(i)}"><label>Prénom<input id="n${i}" maxlength="14" autocomplete="off" placeholder="Joueur ${i+1}"></label><label>Niveau<select id="l${i}"><option value="0">6 à 8 ans</option><option value="1">9 à 12 ans</option><option value="2">13 ans et plus</option></select></label></fieldset>`).join('')}`,'On y va',()=>{S.step=0;S.done=false;save();intro()});
-  [0,1].forEach(i=>{const n=$('#n'+i),l=$('#l'+i);n.value=S.names[i];l.value=S.lv[i];n.oninput=()=>{S.names[i]=n.value;save()};l.onchange=()=>{S.lv[i]=+l.value;save()}});
-}
-function intro(){if(S.step>=GAMES.length)return arene();const g=GAMES[S.step];chrome(true);card(`<div class="pic">${g.pic}</div><h2>${g.t}</h2><span class="mode">${g.m}</span><p>${g.r()}</p>`,'Jouer',g.go)}
+function intro(){$('#boot').hidden=true;if(S.step>=GAMES.length)return arene();const g=GAMES[S.step];chrome(true);card(`<div class="pic">${g.pic}</div><h2>${g.t}</h2><span class="mode">${g.m}</span><p>${g.r()}</p>`,'Jouer',g.go)}
 function next(){S.step++;save();S.step>=GAMES.length?arene():intro()}
-function win(txt){fanfare();confetti(24);const n=S.step+1;card(`<h2>${GAMES[S.step].w}</h2><p>${txt}</p><p>${n} ampoule${n>1?'s':''} sur ${GAMES.length}.</p>`,'Suite',next);S.step++;bulbs();S.step--}
+function win(txt){fanfare();confetti(24);card(`<h2>${GAMES[S.step].w}</h2><p>${txt}</p>`,'Suite',next);}
 function confetti(n){$('#conf').innerHTML=Array.from({length:n},(_,i)=>`<i style="left:${rnd(100)}%;background:${['#ffb81c','#4cc3ee','#fff','#3fd9a4'][i%4]};animation-delay:${Math.random()}s"></i>`).join('')}
 
 function reveal(){
-  stop();S.done=true;save();$('#arene').hidden=true;const g=$('#gift');g.hidden=false;g.scrollTop=0;
-  g.innerHTML=`<div class="inner"><article class="voucher"><canvas aria-hidden="true"></canvas><div class="f"><p>Carte cadeau</p><h1><span>Laser</span> <span>Quest</span></h1><div class="ft"><p><strong>${esc(CARTE.parties)}</strong>${esc(CARTE.pour.join(' & '))}</p><p>${esc(CARTE.mot)}<br>Offert par ${esc(CARTE.de)}</p></div></div></article><div><button class="lk" id="re2">Rejouer le duel</button><button class="lk" id="back">Accueil</button></div></div>`;
+  stop();S.done=true;save();$('#arene').hidden=$('#boot').hidden=true;const g=$('#gift');g.hidden=false;g.scrollTop=0;
+  g.innerHTML=`<div class="inner"><article class="voucher"><canvas aria-hidden="true"></canvas><div class="f"><p>Carte cadeau</p><h1><span>Laser</span> <span>Quest</span></h1><div class="ft"><p><strong>${esc(CARTE.parties)}</strong>${esc(CARTE.pour.join(' & '))}</p><p>${esc(CARTE.mot)}<br>Offert par ${esc(CARTE.de)}</p></div></div></article><button class="lz" id="go2">Voir où on va</button><section class="film" id="film"><h2>C’est là qu’on va</h2><iframe src="https://www.youtube-nocookie.com/embed/${esc(CARTE.video)}?rel=0&playsinline=1" title="Vidéo de présentation du lieu" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a href="https://youtu.be/${esc(CARTE.video)}" target="_blank" rel="noopener">Ouvrir la vidéo sur YouTube</a></section><div><button class="lk" id="re2">Rejouer le duel</button><button class="lk" id="back">Accueil</button></div></div>`;
   const v=g.querySelector('.voucher'),cv=v.querySelector('canvas');
   const paint=()=>{const w=v.clientWidth,h=v.clientHeight;if(w&&h)laser(cv,w,h)};paint();
   const ro=new ResizeObserver(paint);ro.observe(v);
-  $('#back').onclick=()=>{ro.disconnect();home()};$('#re2').onclick=()=>{ro.disconnect();g.hidden=true;arene()};
+  $('#back').onclick=()=>{ro.disconnect();home()};$('#re2').onclick=()=>{ro.disconnect();g.hidden=true;g.innerHTML='';arene()};$('#go2').onclick=()=>$('#film').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});
   g.onpointermove=e=>{const b=v.getBoundingClientRect();v.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*12+'deg');v.style.setProperty('--rx',(.5-(e.clientY-b.top)/b.height)*9+'deg')};
   tone(70,2.2,'sawtooth',.4,.07);tone(140,1.8,'sine',.5,.12);tone(2200,.09,'square',2.4,.03);
 }
@@ -440,7 +337,7 @@ function combat(){
   const say=(p,t,ms=1)=>{V[p].say.textContent=t;P[p].msg=ms},norm=a=>Math.atan2(Math.sin(a),Math.cos(a));
   const shoot=p=>{
     const m=P[p],o=P[1-p];m.cd=.42;m.rec=1;m.n++;zap();
-    const w=cast(m.x,m.y,Math.cos(m.a),Math.sin(m.a)).t,dx=o.x-m.x,dy=o.y-m.y,d=Math.hypot(dx,dy),aim=Math.atan2(dy,dx),tol=Math.atan(.26/d)+[.09,.05,.02][S.lv[p]];
+    const w=cast(m.x,m.y,Math.cos(m.a),Math.sin(m.a)).t,dx=o.x-m.x,dy=o.y-m.y,d=Math.hypot(dx,dy),aim=Math.atan2(dy,dx),tol=Math.atan(.26/d)+.05;
     const hit=o.safe<=0&&Math.abs(norm(aim-m.a))<tol&&cast(m.x,m.y,Math.cos(aim),Math.sin(aim)).t>d,ra=hit?aim:m.a,l=hit?d:w;
     beams.push({p,x:m.x,y:m.y,ex:m.x+Math.cos(ra)*l,ey:m.y+Math.sin(ra)*l,t:.16});
     if(!hit)return;
@@ -512,8 +409,8 @@ const mute=()=>{$('#mute').textContent=S.mute?'Son coupé':'Son activé';$('#mut
 $('#mute').onclick=()=>{S.mute=!S.mute;save();mute()};
 $('#skip').onclick=next;
 $('#snow').innerHTML=Array.from({length:22},()=>`<i style="left:${rnd(100)}%;scale:${.4+Math.random()};animation-duration:${7+rnd(9)}s;animation-delay:-${rnd(16)}s"></i>`).join('');
-mute();home();
-if(location.hash==='#carte')reveal(); // aperçu direct pour l'adulte
+mute();boot();
+if(location.hash==='#carte'){$('#boot').hidden=true;reveal()} // aperçu direct pour l'adulte
 }
 </script>
 </body>
