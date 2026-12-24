@@ -166,7 +166,6 @@ kbd{display:none;font:inherit;font-size:14px}
 const CARTE = {
   parties: '2 parties',
   pour: ['Jules', 'Hugo'],
-  de: 'Tonton',
   mot: 'Joyeux Noël !',
   video: 'LFYBZda_gO4'    // identifiant YouTube
 };
@@ -399,7 +398,7 @@ function empreintes(){
 }
 function carte(long){
   const c=begin();$('#arene').hidden=$('#boot').hidden=true;$('#arene').innerHTML='';if(matchMedia('(prefers-reduced-motion:reduce)').matches&&long){long=false;S.done=true;save()}const g=$('#gift');g.hidden=false;g.scrollTop=0;ambiance(0,200,.5);
-  g.innerHTML=`<div class="inner"><article class="voucher"><canvas aria-hidden="true"></canvas><div class="f"><p class="k1">Carte cadeau</p><h1 aria-label="Laser Quest">${['Laser','Quest'].map(w=>`<span aria-hidden="true">${[...w].map(l=>`<i>${l}</i>`).join('')}</span>`).join(' ')}</h1><div class="ft"><p class="k1"><strong>${esc(CARTE.parties)}</strong>${esc(CARTE.pour.join(' & '))}</p><p class="k2">${esc(CARTE.mot)}<br>Offert par ${esc(CARTE.de)}</p></div></div></article><button class="lz k3" id="go2">Voir où on va</button><section class="film k3" id="film"><h2>C’est là qu’on va</h2><iframe src="https://www.youtube-nocookie.com/embed/${esc(CARTE.video)}?rel=0&playsinline=1" title="Vidéo de présentation du lieu" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a href="https://youtu.be/${esc(CARTE.video)}" target="_blank" rel="noopener">Ouvrir la vidéo sur YouTube</a></section><div class="k3"><button class="lk" id="re2">Rejouer le duel</button><button class="lk" id="back">Accueil</button></div></div>`;
+  g.innerHTML=`<div class="inner"><article class="voucher"><canvas aria-hidden="true"></canvas><div class="f"><p class="k1">Carte cadeau</p><h1 aria-label="Laser Quest">${['Laser','Quest'].map(w=>`<span aria-hidden="true">${[...w].map(l=>`<i>${l}</i>`).join('')}</span>`).join(' ')}</h1><div class="ft"><p class="k1"><strong>${esc(CARTE.parties)}</strong>${esc(CARTE.pour.join(' & '))}</p><p class="k2">${esc(CARTE.mot)}</p></div></div></article><button class="lz k3" id="go2">Voir où on va</button><section class="film k3" id="film"><h2>C’est là qu’on va</h2><iframe src="https://www.youtube-nocookie.com/embed/${esc(CARTE.video)}?rel=0&playsinline=1" title="Vidéo de présentation du lieu" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><a href="https://youtu.be/${esc(CARTE.video)}" target="_blank" rel="noopener">Ouvrir la vidéo sur YouTube</a></section><div class="k3"><button class="lk" id="re2">Rejouer le duel</button><button class="lk" id="back">Accueil</button></div></div>`;
   const v=g.querySelector('.voucher'),cv=v.querySelector('canvas');
   const paint=()=>{const w=v.clientWidth,h=v.clientHeight;if(w&&h)laser(cv,w,h)};paint();
   const ro=new ResizeObserver(paint);ro.observe(v);
