@@ -108,7 +108,7 @@ kbd{display:none;font:inherit;font-size:14px}
 #gift .film h2{font:800 clamp(34px,8vw,56px)/1 "Saira Condensed","Arial Narrow",sans-serif}.film a{color:#cfcbd6;padding:10px;font-size:17px}
 /* Ouverture */
 .balai{position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(#0000,#8d63ff2b);border-bottom:1px solid #8d63ff80;animation:balai 5.5s linear infinite;pointer-events:none}@keyframes balai{from{transform:translateY(-110%)}to{transform:translateY(520%)}}
-.porte{justify-items:center!important;text-align:center}.porte>svg{width:min(150px,30vh);overflow:visible}.porte .tr{transform-origin:0 0;animation:bat 1.8s ease-in-out infinite}@keyframes bat{50%{transform:scale(1.22)}}.porte p{font-size:22px}
+.porte{justify-items:center!important;text-align:center}.porte>svg{width:min(150px,30vh);overflow:visible}.porte .tr{transform-origin:0 0;animation:bat 1.8s ease-in-out infinite}@keyframes bat{50%{transform:scale(1.22)}}.porte p{font-size:22px}.porte .vol{font-size:18px;opacity:.8}
 .scene{height:100%;display:grid;place-items:center;text-align:center;padding:24px}.scene h2{text-wrap:balance;max-width:15em}.mot{display:inline-block}.scene h2 i{font-style:normal;opacity:0}.scene h2 i.on{opacity:1}
 .tampon{border:7px solid #ff1f3d;color:#ff4058;padding:.12em .4em;font:800 clamp(50px,14vw,130px)/1 "Saira Condensed","Arial Narrow",sans-serif;transform:rotate(-7deg);animation:tamp .32s cubic-bezier(.5,0,1,.6) both}@keyframes tamp{from{transform:rotate(-2deg) scale(3.4);opacity:0}}
 .alerte{animation:alerte .62s 3}@keyframes alerte{0%,100%{box-shadow:inset 0 0 0 0 #ff1f3d}40%{box-shadow:inset 0 0 120px 30px #ff1f3d}}.alerte #ln{color:#ff6a7d;font-weight:800;font-size:30px;line-height:1}.alerte .spin{animation-play-state:paused}
@@ -181,19 +181,31 @@ const cls=i=>i?'b':'a', col=i=>i?'#4cc3ee':'#ffb81c';
 
 /* Sons */
 let ac,out,wet,nb,amb;
+/* iPhone : le bouton silencieux coupe le son des pages, sauf si elles se déclarent comme lecteur audio.
+   Selon la version d'iOS : audioSession (récent) ou une piste audio muette en boucle (ancien). */
+try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;let piste;
+function silence(){
+  if(!IOS||navigator.audioSession)return;
+  if(!piste){const n=4000,h=(v,k)=>String.fromCharCode(...Array.from({length:k},(_,i)=>v>>8*i&255));
+    piste=new Audio('data:audio/wav;base64,'+btoa('RIFF'+h(36+n,4)+'WAVEfmt '+h(16,4)+h(1,2)+h(1,2)+h(8000,4)+h(8000,4)+h(1,2)+h(8,2)+'data'+h(n,4)+'\x80'.repeat(n)));piste.loop=true;piste.setAttribute('playsinline','')}
+  if(piste.paused)piste.play().catch(()=>{});
+}
+/* chaque geste relance le son s'il a été bloqué ou interrompu (appel, verrouillage, autre appli) */
+for(const e of['pointerup','touchend','click','keydown'])window.addEventListener(e,()=>{audio();silence()},{capture:true,passive:true});
 /* bus général : compresseur, réverbération, bruit blanc */
 function audio(){
-  if(ac){if(ac.state!=='running'&&!document.hidden)ac.resume();return true}
+  if(ac){if(ac.state!=='running'&&!document.hidden)ac.resume().catch(()=>{});return true}
   if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return false; // le navigateur exige un premier geste
   try{
     ac=new (window.AudioContext||window.webkitAudioContext)();const G=v=>{const g=ac.createGain();g.gain.value=v;return g},R=ac.sampleRate;
     const cp=ac.createDynamicsCompressor();cp.threshold.value=-16;cp.ratio.value=8;out=G(S.mute?0:.85);const lim=G(.78);out.connect(cp).connect(lim).connect(ac.destination);
     nb=ac.createBuffer(1,R*2,R);nb.getChannelData(0).forEach((_,i,a)=>a[i]=Math.random()*2-1);
     const ir=ac.createBuffer(2,R*2.4,R);for(let k=0;k<2;k++)ir.getChannelData(k).forEach((_,i,a)=>a[i]=(Math.random()*2-1)*(1-i/a.length)**3);
-    const cv=ac.createConvolver();cv.buffer=ir;wet=G(.5);wet.connect(cv).connect(out);ac.resume();return true
+    wet=G(.5);try{const cv=ac.createConvolver();cv.buffer=ir;wet.connect(cv).connect(out)}catch{}ac.resume().catch(()=>{});return true
   }catch{ac=null;return false}
 }
-document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)piste?.pause();if(ac)(document.hidden?ac.suspend():ac.resume()).catch(()=>{})});
 const sortie=(g,w)=>{g.connect(out);if(w)g.connect(wet)};
 function glisse(a,b,d,type='sawtooth',v=.1,at=0,w=0){
   if(!audio())return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);
@@ -323,7 +335,7 @@ function frappe(c,el,t,pas=42){el.setAttribute('aria-label',t.replace(/<[^>]*>/g
 function scenes(c,el,L,fin){let t=0;for(const[d,h,f]of L){c.wait(t,()=>{el.innerHTML=h;f?.(el)});t+=d}c.wait(t,fin)}
 function boot(){ // premier écran : un geste ouvre la transmission et débloque le son
   begin();const A=$('#boot');A.hidden=false;chrome(false);
-  A.innerHTML=`${DECOR}<div class="brief"><div class="porte">${EMB}<p>Transmission cryptée</p><h2>Message pour deux agents</h2><button class="lz">Ouvrir</button></div></div>`;
+  A.innerHTML=`${DECOR}<div class="brief"><div class="porte">${EMB}<p>Transmission cryptée</p><h2>Message pour deux agents</h2><button class="lz">Ouvrir</button><p class="vol">Montez le son</p></div></div>`;
   A.querySelector('.lz').onclick=()=>{audio();impact(1);ambiance(.13,360,3);charge()};
 }
 function charge(){
@@ -566,6 +578,7 @@ const mute=()=>{$('#mute').textContent=S.mute?'Son coupé':'Son activé';$('#mut
 $('#mute').onclick=()=>{S.mute=!S.mute;save();mute();if(audio())out.gain.setTargetAtTime(S.mute?0:.85,ac.currentTime,.03)};
 $('#skip').onclick=next;
 $('#snow').innerHTML=Array.from({length:22},()=>`<i style="left:${rnd(100)}%;scale:${.4+Math.random()};animation-duration:${7+rnd(9)}s;animation-delay:-${rnd(16)}s"></i>`).join('');
+S.mute=false; // un ancien « Son coupé » ne doit pas rester mémorisé d'une visite à l'autre
 mute();S.step>0||S.done?home():boot();
 if(location.hash==='#carte')carte(false); // aperçus pour l'adulte : la carte seule…
 if(location.hash==='#final'){S.done=false;reveal()} // …ou toute la fin, depuis l'ordre de mission
